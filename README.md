@@ -30,6 +30,7 @@ Published as a general technical reference so others hitting `STATUS_IN_PAGE_ERR
 | **OS** | Windows 11 Pro (`10.0.26200.9457`) |
 | **Memory** | 24 GB RAM |
 | **Boot Storage** | `PC611 NVMe SK hynix 512GB` (Firmware `11000111`) |
+| **OS Partition (`C:`)** | `242.29 GB` total (`~78 GB` free) |
 | **NVMe Controller** | `PCI\VEN_1C5C&DEV_1639` using Microsoft inbox `stornvme.sys` (`10.0.26100.9278`) |
 | **Sleep State** | `Standby (S3)` (Modern Standby S0ix not supported by firmware; Hybrid Sleep unavailable due to Hyper-V/VBS) |
 | **Virtualization Security** | VBS Enabled, VSM Required, HVCI Active, Hyper-V Hypervisor running |
@@ -101,7 +102,7 @@ Querying all `Kernel-Power` Event `41` and `volmgr` Event `161` records across t
 
 ### What Was Ruled Out
 * **NAND Flash Wear / Bad Sectors:**
-  - `Get-PhysicalDisk | Get-StorageReliabilityCounter` reported **`Wear: 0`**, current temperature `39°C` (peak historical `83°C`), and no uncorrected error counters.
+  - `Get-PhysicalDisk | Get-StorageReliabilityCounter` reported **`Wear: 0`**, current temperature `39°C` (peak historical `83°C`), peak latencies `ReadLatencyMax: 379 ms` / `WriteLatencyMax: 234 ms` / `FlushLatencyMax: 286 ms`, and no uncorrected error counters.
   - `chkdsk C: /scan` found **`0 KB in bad sectors`** and zero NTFS errors.
 * **OS Image / System File Corruption:**
   - `DISM /Online /Cleanup-Image /RestoreHealth` completed cleanly (`100.0%`).
